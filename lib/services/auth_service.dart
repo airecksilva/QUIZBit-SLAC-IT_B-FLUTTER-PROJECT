@@ -26,10 +26,8 @@ class AuthService {
       });
 
       await supabase.auth.signInWithPassword(email: email, password: password);
-    } on AuthException catch (e) {
-      throw Exception(e.message);
-    } catch (e) {
-      throw Exception('Sign up error: $e');
+    } catch (_) { 
+      throw Exception('Sign up failed. Check your internet connection or try again.'); 
     }
   }
   Future<void> signIn({
@@ -42,10 +40,8 @@ class AuthService {
     try {
       final res = await supabase.auth.signInWithPassword(email: email, password: password);
       if (res.user == null) throw Exception('Sign-in failed.');
-    } on AuthException catch (e) {
-      throw Exception(e.message);
-    } catch (e) {
-      throw Exception('Sign in error: $e');
+    } catch (_) { 
+      throw Exception('Sign in failed. Check your internet connection or try again.'); 
     }
   }
   
